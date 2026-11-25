@@ -6,6 +6,7 @@
 //! - `+` / `=` / Up: double the speed
 //! - `-` / `_` / Down: halve the speed
 //! - space: pause / resume
+//! - `r`: reset the simulation
 //! - `q` / Esc: quit
 
 use std::collections::HashSet;
@@ -141,6 +142,13 @@ impl App {
                     self.speed = (self.speed / 2.0).max(MIN_SPEED)
                 }
                 KeyCode::Char(' ') => self.paused = !self.paused,
+                KeyCode::Char('r') | KeyCode::Char('R') => {
+                    // Start over, keeping the current speed and pause state.
+                    *self = Self {
+                        paused: self.paused,
+                        ..Self::new(self.speed)
+                    };
+                }
                 _ => {}
             }
         }
@@ -221,6 +229,8 @@ impl App {
             Span::raw(" speed  "),
             Span::styled("space", key),
             Span::raw(" pause  "),
+            Span::styled("r", key),
+            Span::raw(" reset  "),
             Span::styled("q", key),
             Span::raw(" quit"),
         ]);
@@ -247,7 +257,7 @@ fn parse_args() -> Result<f64, String> {
                      Options:\n  \
                      -s, --speed <N>  initial steps per second (default {DEFAULT_SPEED}, max {MAX_SPEED})\n  \
                      -h, --help       show this help\n\n\
-                     Controls: +/- or Up/Down to change speed, space to pause, q/Esc to quit"
+                     Controls: +/- or Up/Down to change speed, space to pause, r to reset, q/Esc to quit"
                 );
                 std::process::exit(0);
             }
