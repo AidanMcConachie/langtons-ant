@@ -4,6 +4,9 @@ A terminal simulation of [Langton's ant](https://en.wikipedia.org/wiki/Langton%2
 
 On a white square the ant turns right; on a black square it turns left. Either way it flips the square's colour and moves forward one cell.
 
+<img width="1915" height="1110" alt="image" src="https://github.com/user-attachments/assets/f44f01ff-cee8-4cea-a3f6-df88eb0d05a7" />
+
+
 ## Phases
 
 Starting from an all-white grid, the ant goes through three phases:
